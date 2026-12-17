@@ -1,4 +1,4 @@
-package com.acme.saas.subscription;
+package com.acme.saas;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

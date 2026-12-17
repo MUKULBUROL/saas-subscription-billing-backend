@@ -1,4 +1,4 @@
-package com.acme.saas.subscription.model;
+package com.acme.saas.model;
 
 public enum SubscriptionStatus {
     TRIALING,

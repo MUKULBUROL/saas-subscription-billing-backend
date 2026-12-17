@@ -8,3 +8,8 @@ spring:
   jpa:
     hibernate:
       ddl-auto: validate
+
+app:
+  auth:
+    hmac-secret: ${AUTH_HMAC_SECRET:dev-local-hmac-secret-change-in-production-32bytes}
+    token-ttl-seconds: 3600

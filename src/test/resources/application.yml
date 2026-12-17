@@ -7,3 +7,8 @@ spring:
   jpa:
     hibernate:
       ddl-auto: create-drop
+
+app:
+  auth:
+    hmac-secret: test-hmac-secret-key-for-unit-and-integration-tests
+    token-ttl-seconds: 3600
