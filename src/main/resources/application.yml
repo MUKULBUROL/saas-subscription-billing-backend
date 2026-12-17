@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: subscription-billing-backend
+  datasource:
+    url: jdbc:postgresql://localhost:5432/subscriptions
+    username: postgres
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: validate
