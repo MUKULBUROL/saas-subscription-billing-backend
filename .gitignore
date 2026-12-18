@@ -1,6 +1,13 @@
 target/
 !.mvn/wrapper/maven-wrapper.jar
 .idea/
+.vscode/
 *.iml
-.env
 *.log
+*.swp
+.DS_Store
+.env
+.env.*
+!.env.example
+*.pem
+*.key
