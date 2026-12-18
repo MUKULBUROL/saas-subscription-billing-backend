@@ -11,6 +11,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.Version;
 import java.time.Instant;
 import java.util.UUID;
 
@@ -44,14 +45,36 @@ public class Subscription {
     @Column
     private String paymentMethodId;
 
+    @Column(nullable = false, length = 3)
+    private String currency = "USD";
+
+    @Column
+    private Instant trialEndsAt;
+
+    @Column(nullable = false)
+    private Instant currentPeriodStart;
+
     @Column(nullable = false)
     private Instant currentPeriodEnd;
+
+    @Column(nullable = false)
+    private boolean cancelAtPeriodEnd = false;
 
     @Column
     private Instant cancelledAt;
 
+    @Column(unique = true, length = 128)
+    private String idempotencyKey;
+
     @Column(nullable = false)
     private Instant createdAt;
+
+    @Column(nullable = false)
+    private Instant updatedAt;
+
+    @Version
+    @Column(nullable = false)
+    private long version;
 
     public UUID getId() { return id; }
     public void setId(UUID id) { this.id = id; }
@@ -67,10 +90,24 @@ public class Subscription {
     public void setSeats(int seats) { this.seats = seats; }
     public String getPaymentMethodId() { return paymentMethodId; }
     public void setPaymentMethodId(String paymentMethodId) { this.paymentMethodId = paymentMethodId; }
+    public String getCurrency() { return currency; }
+    public void setCurrency(String currency) { this.currency = currency; }
+    public Instant getTrialEndsAt() { return trialEndsAt; }
+    public void setTrialEndsAt(Instant trialEndsAt) { this.trialEndsAt = trialEndsAt; }
+    public Instant getCurrentPeriodStart() { return currentPeriodStart; }
+    public void setCurrentPeriodStart(Instant currentPeriodStart) { this.currentPeriodStart = currentPeriodStart; }
     public Instant getCurrentPeriodEnd() { return currentPeriodEnd; }
     public void setCurrentPeriodEnd(Instant currentPeriodEnd) { this.currentPeriodEnd = currentPeriodEnd; }
+    public boolean isCancelAtPeriodEnd() { return cancelAtPeriodEnd; }
+    public void setCancelAtPeriodEnd(boolean cancelAtPeriodEnd) { this.cancelAtPeriodEnd = cancelAtPeriodEnd; }
     public Instant getCancelledAt() { return cancelledAt; }
     public void setCancelledAt(Instant cancelledAt) { this.cancelledAt = cancelledAt; }
+    public String getIdempotencyKey() { return idempotencyKey; }
+    public void setIdempotencyKey(String idempotencyKey) { this.idempotencyKey = idempotencyKey; }
     public Instant getCreatedAt() { return createdAt; }
     public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }
+    public Instant getUpdatedAt() { return updatedAt; }
+    public void setUpdatedAt(Instant updatedAt) { this.updatedAt = updatedAt; }
+    public long getVersion() { return version; }
+    public void setVersion(long version) { this.version = version; }
 }
