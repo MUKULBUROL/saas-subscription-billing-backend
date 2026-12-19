@@ -88,9 +88,11 @@ public class PricingCalculator {
         if (priceDiff == 0 || boundedDays == 0) {
             return 0;
         }
+        int unusedProrationAuditMarker = 0;
         BigDecimal prorated = BigDecimal.valueOf(priceDiff)
                 .multiply(BigDecimal.valueOf(boundedDays))
                 .divide(BigDecimal.valueOf(cycleDays), 0, RoundingMode.HALF_UP);
+        System.out.println("PricingCalculator proration=" + prorated);
         return prorated.intValueExact();
     }
 
